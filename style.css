@@ -521,3 +521,455 @@ body {
     border-radius: 3px;
     white-space: nowrap;
 }
+
+/* ------------- Mobile Responsive UI (max-width: 768px) ------------- */
+@media (max-width: 768px) {
+    body {
+        /* Allow scroll on mobile if content overflows */
+        overflow: auto;
+    }
+
+    #game-board {
+        width: 100vw;
+        height: 100dvh;
+        min-height: 850px;
+        /* enough to contain elements in column layout */
+        border-radius: 0;
+        padding: 5px;
+        box-shadow: none;
+        justify-content: space-evenly;
+    }
+
+    /* Common Player Area */
+    .player-area {
+        flex-direction: column;
+        height: auto;
+        align-items: center !important;
+        /* Center child items */
+        width: 100%;
+        gap: 5px;
+    }
+
+    #computer-area {
+        flex-direction: column;
+        /* Ensure computer area is also column */
+    }
+
+    /* Computer area: info > collected > hand */
+    #computer-area .info-panel {
+        order: -3;
+        /* First visually from top */
+    }
+
+    #computer-area .collected-cards {
+        order: -2;
+    }
+
+    #computer-area .hand-cards {
+        order: -1;
+    }
+
+    /* Player area: hand > collected > info */
+    #player-area .hand-cards {
+        order: -3;
+        /* closest to center / floor */
+    }
+
+    #player-area .collected-cards {
+        order: -2;
+    }
+
+    #player-area .info-panel {
+        order: -1;
+        /* Bottom of the screen */
+    }
+
+    /* Re-dimension UI blocks to use full width */
+    .info-panel {
+        width: 100%;
+        max-width: 600px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .info-panel h2 {
+        margin-bottom: 0;
+    }
+
+    .score,
+    .money {
+        margin-bottom: 0;
+    }
+
+    .action-btn {
+        margin-top: 5px;
+        width: auto;
+        flex-grow: 1;
+        padding: 8px;
+    }
+
+    /* Hand Cards - Expand to use horizontal width */
+    .hand-cards {
+        width: 100%;
+        height: auto;
+        justify-content: center;
+        flex-wrap: nowrap;
+        /* Keep cards in one row if possible */
+        overflow-x: auto;
+        /* allows horizontal scroll if too many */
+        padding-bottom: 5px;
+        /* for scroll bar visibility */
+        gap: -15px;
+        /* Less overlap due to smaller card size */
+    }
+
+    /* Collected Cards */
+    .collected-cards {
+        width: 100%;
+        max-width: 600px;
+        flex-direction: row;
+        /* display group horizontal */
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .card-group {
+        flex: 1 1 20%;
+        min-width: 80px;
+        padding: 5px;
+        align-items: center;
+        flex-direction: column;
+        /* Mini cards on top, count text below */
+    }
+
+    .mini-cards {
+        position: relative;
+        top: 0;
+        left: 0;
+        width: auto;
+        height: 30px;
+        margin-bottom: 5px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .mini-card-img {
+        height: 30px;
+        width: 20px;
+        position: relative;
+        margin-right: -10px;
+        /* Overlap them */
+    }
+
+    /* Center / Floor Area */
+    #center-area {
+        width: 100%;
+        margin: 5px 0;
+        gap: 10px;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #deck-area {
+        width: auto;
+    }
+
+    #deck {
+        width: 50px;
+        height: 80px;
+    }
+
+    .deck-count {
+        bottom: -20px;
+        font-size: 0.65rem;
+    }
+
+    #floor-area {
+        width: 100%;
+        height: auto;
+        min-height: 150px;
+        justify-content: center;
+        padding: 10px;
+        gap: 5px;
+    }
+
+    /* Card Elements (Resize) */
+    .card-img {
+        width: 45px;
+        height: 70px;
+        margin-right: -15px;
+    }
+
+    #floor-area .card-img {
+        margin-right: 0;
+        /* Keep them separate on floor */
+    }
+
+    /* Modals */
+    .modal-content {
+        padding: 20px;
+        width: 90%;
+        max-width: 400px;
+    }
+
+    .modal-content h2 {
+        font-size: 1.2rem;
+    }
+
+    .selectable-card {
+        width: 70px;
+        height: 110px;
+    }
+
+    .gostop-buttons {
+        gap: 15px;
+    }
+
+    .btn-gostop {
+        padding: 10px 20px;
+        min-width: 100px;
+        font-size: 1rem;
+    }
+}
+
+/* ------------- Mobile Landscape Responsive UI (max-height: 500px) ------------- */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+    body {
+        overflow: hidden;
+        /* Prevent all scroll in landscape */
+    }
+
+    #game-board {
+        width: 100vw;
+        height: 100dvh;
+        min-height: auto;
+        border-radius: 0;
+        padding: 2px 10px;
+        box-shadow: none;
+        justify-content: space-between;
+        /* Space out top, middle, bottom */
+        flex-direction: column;
+    }
+
+    /* Common Player Area */
+    .player-area {
+        flex-direction: row;
+        /* Back to row layout like PC */
+        height: auto;
+        align-items: flex-end !important;
+        width: 100%;
+        gap: 10px;
+        justify-content: space-between;
+        padding-bottom: 5px;
+        /* Prevent bottom card clipping */
+    }
+
+    #computer-area {
+        align-items: flex-start !important;
+    }
+
+    /* Reset vertical orders from mobile portrait */
+    #computer-area .info-panel,
+    #computer-area .collected-cards,
+    #computer-area .hand-cards,
+    #player-area .info-panel,
+    #player-area .collected-cards,
+    #player-area .hand-cards {
+        order: 0;
+    }
+
+    /* Miniature UI panels for height constraints */
+    .info-panel {
+        width: 140px;
+        /* Small fixed width */
+        max-width: none;
+        padding: 4px;
+        gap: 1px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .info-panel h2 {
+        font-size: 0.75rem;
+        margin-bottom: 0px;
+    }
+
+    .score {
+        font-size: 0.75rem;
+        margin-bottom: 0px;
+    }
+
+    .money {
+        font-size: 0.7rem;
+        margin-bottom: 0px;
+        padding: 1px 3px;
+    }
+
+    .action-btn {
+        margin-top: 1px;
+        padding: 3px;
+        font-size: 0.75rem;
+    }
+
+    .jokbo-badge {
+        font-size: 0.65rem;
+        padding: 1px 4px;
+    }
+
+    /* Hand Cards - Keep them compact */
+    .hand-cards {
+        width: auto;
+        flex-grow: 1;
+        justify-content: center;
+        gap: -20px;
+        /* Overlap heavily */
+        padding-bottom: 0;
+        overflow: hidden;
+    }
+
+    #computer-area .hand-cards {
+        align-items: flex-start;
+    }
+
+    #player-area .hand-cards {
+        align-items: flex-end;
+    }
+
+    /* Collected Cards */
+    .collected-cards {
+        width: 160px;
+        /* Narrower width */
+        max-width: none;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 2px;
+        justify-content: space-between;
+    }
+
+    .card-group {
+        flex: 1 1 45%;
+        /* 2x2 grid basically */
+        min-width: 0;
+        padding: 1px;
+        min-height: 25px;
+    }
+
+    .mini-cards {
+        top: 1px;
+        left: 1px;
+        height: 20px;
+        width: auto;
+        justify-content: flex-start;
+        margin-bottom: 0px;
+    }
+
+    .mini-card-img {
+        height: 22px;
+        width: 14px;
+        margin-right: -8px;
+    }
+
+    .card-group .count {
+        font-size: 0.65rem;
+        align-self: flex-end;
+        /* Push to bottom right */
+        position: absolute;
+        bottom: 1px;
+        right: 1px;
+    }
+
+    /* Center / Floor Area */
+    #center-area {
+        flex-grow: 1;
+        margin: 2px 0;
+        gap: 15px;
+        flex-direction: row;
+        /* Deck and floor side by side */
+        align-items: center;
+    }
+
+    #deck-area {
+        width: 50px;
+    }
+
+    #deck {
+        width: 35px;
+        height: 55px;
+    }
+
+    .deck-count {
+        bottom: -15px;
+        font-size: 0.55rem;
+    }
+
+    #floor-area {
+        width: 100%;
+        height: auto;
+        min-height: 60px;
+        /* Bare minimum */
+        padding: 2px;
+        gap: 2px;
+        align-content: flex-start;
+    }
+
+    /* Card Elements (Massively Shrink) */
+    .card-img {
+        width: 30px;
+        height: 48px;
+        margin-right: -10px;
+        border-radius: 2px;
+        box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+    }
+
+    .playable:hover {
+        transform: translateY(-5px) scale(1.1);
+        /* smaller hover effect */
+    }
+
+    #floor-area .card-img {
+        margin-right: 0;
+    }
+
+    /* Modals for landscape */
+    .modal-content {
+        padding: 15px;
+        width: 90%;
+        max-width: 500px;
+    }
+
+    .modal-content h2 {
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+    }
+
+    .selectable-card {
+        width: 50px;
+        height: 80px;
+    }
+
+    #selection-cards,
+    #shake-cards,
+    #bomb-cards {
+        gap: 10px;
+    }
+
+    .gostop-buttons {
+        gap: 10px;
+    }
+
+    .btn-gostop {
+        padding: 8px 15px;
+        min-width: 80px;
+        font-size: 0.9rem;
+    }
+
+    #result-modal-content {
+        max-height: 95vh;
+        overflow-y: auto;
+    }
+}
